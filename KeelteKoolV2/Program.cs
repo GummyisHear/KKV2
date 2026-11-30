@@ -16,6 +16,10 @@ namespace KeelteKoolV2
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            //swagger
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
             //services
             builder.Services.AddScoped<IEmailingServices, EmailingServices>();
             builder.Services.AddScoped<ILanguageCoursesServices, LanguageCoursesServices>();
@@ -46,6 +50,17 @@ namespace KeelteKoolV2
 
 
             var app = builder.Build();
+
+            //swagger leht on aadressil /docs
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("/swagger/v1/swagger.json", "KeelteKoolV2 API");
+                    options.RoutePrefix = "docs";
+                });
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
