@@ -8,6 +8,11 @@ for testing
    ```
    Update-Database -Project KeelteKoolV2.Data -StartupProject KeelteKoolV2
    ```
+   või käsurealt (lahenduse kaustas):
+   ```
+   dotnet tool install --global dotnet-ef
+   dotnet ef database update --project KeelteKoolV2.Data --startup-project KeelteKoolV2
+   ```
 3. Käivita projekt `KeelteKoolV2` (profiil `https`).
 4. Ava brauseris `https://localhost:8000/docs`
 
