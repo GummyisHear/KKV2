@@ -6,7 +6,7 @@ namespace KeelteKoolV2.SeleniumTesting;
 
 public class LecturerFrontendTests
 {
-    private const string BaseUrl = "http://localhost:5117";
+    private const string BaseUrl = "https://localhost:7191";
 
     [Fact]
     public void Should_CreateLecturer_FromFrontend()
