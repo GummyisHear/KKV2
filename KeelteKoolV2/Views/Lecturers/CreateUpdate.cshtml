@@ -4,7 +4,7 @@
     ViewData["Title"] = Model.Id == Guid.Empty ? "Create Lecturer" : "Update Lecturer";
 }
 
-<h1>
+<h1 id="CU_Lecturer_Title">
     @(Model.Id == Guid.Empty ? "Create Lecturer" : "Update Lecturer")
 </h1>
 
@@ -17,6 +17,9 @@
         <input id="CU_Lecturer_FirstName"
                asp-for="FirstName"
                class="form-control" />
+        <span id="CU_Lecturer_FirstName_Error"
+              asp-validation-for="FirstName"
+              class="text-danger"></span>
     </div>
 
     <div class="form-group">
@@ -24,6 +27,9 @@
         <input id="CU_Lecturer_LastName"
                asp-for="LastName"
                class="form-control" />
+        <span id="CU_Lecturer_LastName_Error"
+              asp-validation-for="LastName"
+              class="text-danger"></span>
     </div>
 
     <div class="form-group">
@@ -31,6 +37,9 @@
         <input id="CU_Lecturer_Qualifications"
                asp-for="Qualifications"
                class="form-control" />
+        <span id="CU_Lecturer_Qualifications_Error"
+              asp-validation-for="Qualifications"
+              class="text-danger"></span>
     </div>
 
     <div class="form-group">
